@@ -1,0 +1,53 @@
+name: nigeria_unemployment
+version: "1.0.0"
+config-version: 2
+profile: nigeria_unemployment
+
+# I run dbt from the repository root (run_pipeline.py does this), so the paths in
+# profiles.yml and models/sources.yml are relative to the root.
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # How far ILO's processing of the NBS survey may sit from NBS's own headline
+  # for the same period before the run stops (percentage points).
+  ilo_nbs_tolerance_pts: 2.0
+  # Published rates are rounded to one decimal place; recomputed rates may differ by this much.
+  rounding_tolerance_pts: 0.05
+  # Years where the World Bank's copy of ILO's modelled series (WDI, updated 11 Nov 2026) and
+  # ILOSTAT's copy differ by more than rounding: different releases of the same model.
+  known_modelled_release_gaps: [2021, 2024, 2025]
+  # First quarter NBS published under the 2023 method.
+  method_change_period: "2022Q4"
+
+models:
+  nigeria_unemployment:
+    staging:
+      +materialized: view
+    core:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  nigeria_unemployment:
+    nbs_figures:
+      +column_types:
+        value: double
+        printed_page: integer
+        pdf_page: integer
+        period: varchar
+    nbs_reports:
+      +column_types:
+        release_month: varchar
+        text_layer: boolean
+    comparison_pairs:
+      +column_types:
+        display_order: integer
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: mart_metric_definitions
+    description: "{{ doc('method_code') }}"
+    columns:
+      - name: method_code
+        data_tests: [unique, not_null]
+
+  - name: mart_q4_2020_bridge
+    description: >
+      Q4 2020, one survey and one labour force (69,675,468 people aged 15-64), under the three
+      definitions NBS published side by side. computed_rate_pct is recalculated from NBS's head counts;
+      published_rate_pct is what NBS printed. pts_vs_headline is the change from the 33.3% headline.
+    columns:
+      - name: method_code
+        data_tests: [unique, not_null]
+      - name: computed_rate_pct
+        data_tests: [rate_between_0_and_100]
+
+  - name: mart_rate_comparisons
+    description: >
+      Every comparison between two rates. is_cross_method is true whenever the two rates come from
+      different definitions, and such rows must carry a written note (tested).
+    columns:
+      - name: comparison_id
+        data_tests: [unique, not_null]
+      - name: is_cross_method
+        data_tests: [not_null]
+
+  - name: mart_headline_timeline
+    description: Rows behind the headline chart, with a flag for periods after the method change.
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]
+      - name: rate_pct
+        data_tests: [rate_between_0_and_100]
+      - name: series_label
+        data_tests: [not_null]

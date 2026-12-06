@@ -4,3 +4,6 @@ data/*.parquet
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+dbt/target/
+dbt/logs/
+logs/

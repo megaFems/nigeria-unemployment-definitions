@@ -1,0 +1,25 @@
+figure_id,period,indicator,value,unit,method_code,report_id,printed_page,pdf_page,match_text,note
+q2_2020_unemployment,2020Q2,unemployment_rate,27.1,percent,nbs_pre2023_under20h,lfs_q4_2020,18,20,,"Quoted in the Q4 2020 report as the previous survey round; Q2 2020 was a telephone-based abridged survey during Covid-19 (p5)"
+q4_2020_unemployment,2020Q4,unemployment_rate,33.3,percent,nbs_pre2023_under20h,lfs_q4_2020,19,21,,"Headline rate; chart on p18 shows 33.28%"
+q4_2020_underemployment,2020Q4,underemployment_rate,22.8,percent,nbs_pre2023_under20h,lfs_q4_2020,19,21,,"Worked 20-39 hours, as a share of the labour force. Highlights on p3 print 20-29 hours; method (p7) and table (p19) say 20-39"
+q4_2020_combined,2020Q4,unemployment_plus_underemployment_rate,56.1,percent,nbs_pre2023_combined,lfs_q4_2020,19,21,,"Labelled 'OLD Nigeria' in the report"
+q4_2020_zero_hours,2020Q4,unemployment_rate,17.5,percent,nbs_pre2023_zero_hours,lfs_q4_2020,18,20,,"Labelled 'International' in the report: same survey and labour force, unemployed = did no work at all"
+q4_2020_labour_force,2020Q4,labour_force,69675468,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Ages 15-64 able and willing to work
+q4_2020_worked_40h_plus,2020Q4,persons_worked_40h_plus,30572440,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Fully employed
+q4_2020_worked_20_39h,2020Q4,persons_worked_20_39h,15915639,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Underemployed
+q4_2020_worked_1_19h,2020Q4,persons_worked_1_19h,11027211,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Counted as unemployed under this method
+q4_2020_worked_0h,2020Q4,persons_worked_0h,12160178,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Did no work at all in the reference week; counted as unemployed
+q4_2020_unemployed_total,2020Q4,persons_unemployed,23187389,persons,nbs_pre2023_under20h,lfs_q4_2020,19,21,,Worked 0-19 hours
+q4_2022_unemployment,2022Q4,unemployment_rate,5.3,percent,nbs_icls19,nlfs_press_q4_2022_q1_2023,,2,The unemployment rate was 5.3% in Q4 2022,
+q1_2023_unemployment,2023Q1,unemployment_rate,4.1,percent,nbs_icls19,nlfs_press_q4_2022_q1_2023,,2,and 4.1% in Q1 2023,
+q2_2023_unemployment,2023Q2,unemployment_rate,4.2,percent,nbs_icls19,nlfs_q2_2023,5,5,The unemployment rate in Q2 2023 was 4.2%,
+q3_2023_unemployment,2023Q3,unemployment_rate,5.0,percent,nbs_icls19,nlfs_q3_2023,5,5,increased significantly in Q3 2023 at 5.0%,
+q4_2022_time_related_underemployment,2022Q4,time_related_underemployment_rate,13.7,percent,nbs_icls19,nlfs_q3_2023,6,6,Q4 2022 77.8 73.6 84.0 13.7,"Share of the employed working under 40 hours who want and are available for more"
+q1_2023_time_related_underemployment,2023Q1,time_related_underemployment_rate,12.2,percent,nbs_icls19,nlfs_q3_2023,6,6,Q1 2023 79.9 76.6 86.0 12.2,
+q2_2023_time_related_underemployment,2023Q2,time_related_underemployment_rate,11.8,percent,nbs_icls19,nlfs_q3_2023,6,6,Q2 2023 80.4 77.1 88.0 11.8,
+q3_2023_time_related_underemployment,2023Q3,time_related_underemployment_rate,12.3,percent,nbs_icls19,nlfs_q3_2023,6,6,Q3 2023 79.5 75.6 87.3 12.3,
+q4_2022_lu2,2022Q4,unemployment_plus_underemployment_rate,18.2,percent,nbs_icls19,nlfs_q3_2023,6,6,Q4 2022 77.8 73.6 84.0 13.7 5.3 18.2,LU2: unemployed + time-related underemployed as a share of the labour force
+q1_2023_lu2,2023Q1,unemployment_plus_underemployment_rate,15.8,percent,nbs_icls19,nlfs_q3_2023,6,6,Q1 2023 79.9 76.6 86.0 12.2 4.1 15.8,
+q2_2023_lu2,2023Q2,unemployment_plus_underemployment_rate,15.5,percent,nbs_icls19,nlfs_q3_2023,6,6,Q2 2023 80.4 77.1 88.0 11.8 4.2 15.5,
+q3_2023_lu2,2023Q3,unemployment_plus_underemployment_rate,17.0,percent,nbs_icls19,nlfs_q3_2023,6,6,Q3 2023 79.5 75.6 87.3 12.3 5.0 17.0,"Table value; the highlights on p5 print 17.3%"
+q2_2023_own_use_food,2023Q2,own_use_food_producers_share,4.8,percent,nbs_icls19,nlfs_q2_2023,5,5,4.8% of the working-age population were in subsistence agriculture,Share of the working-age population (not of the labour force)

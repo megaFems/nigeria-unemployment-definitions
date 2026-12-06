@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_nbs_figures
+    description: Hand-typed NBS figures joined to their report, with a ready-made citation.
+    columns:
+      - name: figure_id
+        data_tests: [unique, not_null]
+      - name: period_start
+        data_tests: [not_null]
+      - name: source_citation
+        data_tests: [not_null]
+
+  - name: stg_ilostat_unemployment
+    description: ILOSTAT unemployment rates for Nigeria, both sexes, ages 15+ and 15-64.
+    columns:
+      - name: rate_pct
+        data_tests: [rate_between_0_and_100]
+      - name: age_range
+        data_tests: [not_null]
+
+  - name: stg_worldbank_indicators
+    description: World Bank WDI series for Nigeria.

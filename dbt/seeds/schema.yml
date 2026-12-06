@@ -1,0 +1,84 @@
+version: 2
+
+seeds:
+  - name: nbs_reports
+    description: The NBS reports I took figures from. The PDFs themselves are not in the repo (no open licence stated).
+    columns:
+      - name: report_id
+        data_tests: [unique, not_null]
+      - name: url
+        data_tests: [not_null]
+      - name: text_layer
+        description: True if the PDF has selectable text, so quotes can be checked automatically.
+
+  - name: nbs_figures
+    description: >
+      Every NBS figure I typed in by hand, one row per figure, with the report, the page and (where the
+      PDF has text) the exact text I matched. The Q4 2020 report is scanned images, so those figures were
+      checked by eye and by the arithmetic test on the head counts.
+    columns:
+      - name: figure_id
+        data_tests: [unique, not_null]
+      - name: method_code
+        description: "{{ doc('method_code') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('method_definitions')
+                field: method_code
+      - name: report_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('nbs_reports')
+                field: report_id
+      - name: value
+        data_tests: [not_null]
+      - name: unit
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['percent', 'persons']
+
+  - name: method_definitions
+    description: The written definition behind each method code. This is the core of the project.
+    columns:
+      - name: method_code
+        description: "{{ doc('method_code') }}"
+        data_tests: [unique, not_null]
+      - name: working_age
+        description: "{{ doc('metric_age_range') }}"
+        data_tests: [not_null]
+      - name: counts_as_employed
+        description: "{{ doc('metric_employed') }}"
+        data_tests: [not_null]
+      - name: counts_as_unemployed
+        description: "{{ doc('metric_unemployed') }}"
+        data_tests: [not_null]
+      - name: labour_force
+        description: "{{ doc('metric_labour_force') }}"
+        data_tests: [not_null]
+      - name: reference_period
+        description: "{{ doc('metric_reference_period') }}"
+        data_tests: [not_null]
+      - name: own_use_food_production
+        description: "{{ doc('metric_own_use') }}"
+      - name: source_citation
+        data_tests: [not_null]
+
+  - name: comparison_pairs
+    description: Every pair of rates I compare in the write-up and dashboard, with the type of comparison and a note.
+    columns:
+      - name: comparison_id
+        data_tests: [unique, not_null]
+      - name: comparison_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - same_method_over_time
+                  - same_period_different_definition
+                  - same_definition_different_processing
+                  - different_definition_and_period

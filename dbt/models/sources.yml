@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Parquet files written by pipeline/ingest.py (ILOSTAT and World Bank APIs, CC BY 4.0).
+    meta:
+      external_location: "read_parquet('data/{name}.parquet')"
+    tables:
+      - name: ilostat_unemployment
+        description: >
+          ILOSTAT unemployment rates for Nigeria, all sexes and age groups, three series:
+          survey_quarterly and survey_annual (UNE_DEAP_SEX_AGE_RT) and modelled_annual (UNE_2EAP_SEX_AGE_RT).
+      - name: worldbank_indicators
+        description: World Bank WDI series for Nigeria (unemployment modelled ILO estimate, labour force, population).

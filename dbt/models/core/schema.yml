@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fct_unemployment_rates
+    description: >
+      Every unemployment rate in the project in one table. Each row carries the definition that produced
+      it (method_code), the publisher, the age range and a full citation.
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]
+      - name: rate_pct
+        description: Unemployment rate, percent of the labour force as defined by method_code.
+        data_tests: [rate_between_0_and_100]
+      - name: method_code
+        description: "{{ doc('method_code') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('method_definitions')
+                field: method_code
+      - name: age_range
+        description: "{{ doc('metric_age_range') }}"
+        data_tests: [not_null]
+      - name: publisher
+        data_tests: [not_null]
+      - name: source_citation
+        data_tests: [not_null]
+      - name: period_start
+        data_tests: [not_null]

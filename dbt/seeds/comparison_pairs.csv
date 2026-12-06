@@ -1,0 +1,8 @@
+comparison_id,display_order,rate_id_a,rate_id_b,comparison_type,note
+same_quarter_hours_rule,1,q4_2020_unemployment,q4_2020_zero_hours,same_period_different_definition,"Same survey, same people, same quarter. Only the hours rule changes: under 20 hours vs no work at all."
+headline_2020_vs_2023,2,q4_2020_unemployment,q1_2023_unemployment,different_definition_and_period,"Different definitions, a different survey design and two years apart. The gap is not a measure of how many people found work."
+zero_hours_2020_vs_2023,3,q4_2020_zero_hours,q1_2023_unemployment,different_definition_and_period,"What is left after the hours rule mixes the wider age range, separate treatment of own-use food production, the new questionnaire and continuous fieldwork, and two years of real change. The published figures cannot separate these."
+nbs_vs_ilo_2022,4,q4_2022_unemployment,ilo_microdata__2022Q4__15+,same_definition_different_processing,"Same survey and the same international standard, processed by NBS and by ILO. ILOSTAT files an annual figure under this quarter, so the match is approximate."
+nbs_vs_ilo_2023,5,q1_2023_unemployment,ilo_microdata__2023Q1__15+,same_definition_different_processing,"Same survey and the same international standard, processed by NBS and by ILO. ILOSTAT files an annual figure under this quarter, so the match is approximate."
+old_method_2020,6,q2_2020_unemployment,q4_2020_unemployment,same_method_over_time,"Same definition. Q2 2020 was a shorter telephone survey during Covid-19 restrictions; Q4 2020 was face to face."
+new_method_2022_2023,7,q4_2022_unemployment,q3_2023_unemployment,same_method_over_time,Same definition and survey design.

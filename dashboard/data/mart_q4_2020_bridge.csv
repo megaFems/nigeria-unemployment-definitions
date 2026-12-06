@@ -1,0 +1,4 @@
+display_order,method_code,short_label,counted_as_unemployed,persons_counted,labour_force,computed_rate_pct,published_rate_pct,pts_vs_headline,source_citation
+1,nbs_pre2023_zero_hours,NBS's 'international' rate on the 2020 survey,Did no work at all,12160178,69675468,17.45,17.5,-15.8,"Labor Force Statistics: Unemployment and Underemployment Report (Q4 2020), p18 (https://nigerianstat.gov.ng/download/1238)"
+2,nbs_pre2023_under20h,NBS headline before 2023 (under 20 hours = unemployed),"Did no work, or worked 1-19 hours",23187389,69675468,33.28,33.3,0.0,"Labor Force Statistics: Unemployment and Underemployment Report (Q4 2020), p19 (https://nigerianstat.gov.ng/download/1238)"
+3,nbs_pre2023_combined,NBS before 2023: unemployed + underemployed,"Did no work, or worked 1-39 hours",39103028,69675468,56.12,56.1,22.8,"Labor Force Statistics: Unemployment and Underemployment Report (Q4 2020), p19 (https://nigerianstat.gov.ng/download/1238)"

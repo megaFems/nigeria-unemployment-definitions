@@ -1,0 +1,7 @@
+nigeria_unemployment:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/unemployment.duckdb
+      threads: 4
