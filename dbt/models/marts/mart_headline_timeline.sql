@@ -19,4 +19,4 @@ left join {{ ref('method_definitions') }} as d using (method_code)
 -- quarterly grain only, because its annual rows repeat the same values.
 where (f.publisher = 'NBS' or f.age_range = '15+')
   and not (f.method_code = 'ilo_microdata_icls19' and f.period_grain = 'year')
-  and f.period_start >= date '2014-01-01'
+  and f.period_start >= date '2018-01-01'
