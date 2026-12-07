@@ -35,20 +35,23 @@ def load(name: str) -> pd.DataFrame:
     return df
 
 
-def _base_layout(fig: go.Figure, title: str, subtitle: str, height: int = 560) -> go.Figure:
+def _base_layout(fig: go.Figure, title: str, subtitle: str, height: int = 560, margin_l: int = 60) -> go.Figure:
     fig.update_layout(
         title=dict(
-            text=f"<b>{title}</b><br><span style='font-size:14px;color:{INK_2}'>{subtitle}</span>",
-            x=0.01, xanchor="left", y=0.96, font=dict(size=21, color=INK),
+            text=f"<b>{title}</b>", x=0, xanchor="left", y=1, yanchor="top", yref="container",
+            pad=dict(t=18, l=12), font=dict(size=21, color=INK),
         ),
         font=dict(family=FONT, size=13, color=INK),
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
         height=height,
-        margin=dict(l=60, r=30, t=110, b=110),
+        margin=dict(l=margin_l, r=30, t=120, b=110),
         hoverlabel=dict(bgcolor="white", font=dict(family=FONT, color=INK), bordercolor=AXIS),
         legend=dict(orientation="h", x=0.0, y=-0.14, xanchor="left", font=dict(color=INK_2, size=12)),
     )
+    # Subtitle as its own line of text: two-line Plotly titles get clipped in exported images.
+    fig.add_annotation(text=subtitle, xref="paper", yref="paper", x=0, y=1, yanchor="bottom", xanchor="left",
+                       xshift=12 - margin_l, yshift=36, showarrow=False, align="left", font=dict(size=14, color=INK_2))
     return fig
 
 
@@ -146,12 +149,13 @@ def bridge_chart() -> go.Figure:
     ))
     fig.update_xaxes(range=[0, 66], showgrid=True, gridcolor=GRID, ticksuffix="%", tickfont=dict(color=INK_2),
                      zeroline=True, zerolinecolor=AXIS)
-    fig.update_yaxes(autorange="reversed", tickfont=dict(color=INK, size=13))
+    fig.update_yaxes(autorange="reversed", tickfont=dict(color=INK, size=13), ticklabelstandoff=10)
     fig = _base_layout(
         fig,
         "One quarter, three answers",
         "Q4 2020, same 69.7 million people, three rules NBS published.",
         height=380,
+        margin_l=240,
     )
-    fig.update_layout(margin=dict(l=230, r=30, t=95, b=40), showlegend=False)
+    fig.update_layout(margin=dict(l=240, r=30, t=120, b=40), showlegend=False)
     return fig

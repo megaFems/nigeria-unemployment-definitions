@@ -1,12 +1,14 @@
 """Run the whole pipeline in one go:
-ILOSTAT + World Bank APIs -> parquet -> NBS quote check -> dbt build (models + tests) -> dashboard CSVs.
+ILOSTAT + World Bank APIs -> parquet -> NBS quote check -> dbt build (models + tests) -> dashboard CSVs
+-> chart images.
 
 Usage (from the repository root, with the project environment):
     .venv/Scripts/python run_pipeline.py                  # Windows
     .venv/bin/python run_pipeline.py                      # macOS / Linux
     .venv/Scripts/python run_pipeline.py --no-download    # rebuild from files already downloaded
+    .venv/Scripts/python run_pipeline.py --no-images      # skip the PNG export (needs Chrome or Edge)
 
-Any failed check stops the run before the dashboard files are written.
+Any failed check stops the run before the dashboard files and images are written.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import ingest  # noqa: E402
+import make_charts  # noqa: E402
 import verify_nbs_quotes  # noqa: E402
 
 DB = ROOT / "data" / "unemployment.duckdb"
@@ -62,23 +65,30 @@ def export_marts() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-download", action="store_true", help="skip the API calls and use the parquet files on disk")
+    parser.add_argument("--no-images", action="store_true", help="skip saving the chart PNGs in docs/")
     args = parser.parse_args()
 
     if args.no_download:
-        print("[1/4] ingest skipped (--no-download)")
+        print("[1/5] ingest skipped (--no-download)")
     else:
-        print("[1/4] ingest: ILOSTAT + World Bank")
+        print("[1/5] ingest: ILOSTAT + World Bank")
         ingest.main()
 
-    print("[2/4] checking NBS figures against the report PDFs")
+    print("[2/5] checking NBS figures against the report PDFs")
     if verify_nbs_quotes.main() != 0:
         sys.exit("STOP: an NBS figure does not match its cited page.")
 
-    print("[3/4] dbt build (models + tests)")
+    print("[3/5] dbt build (models + tests)")
     run_dbt()
 
-    print("[4/4] exporting marts for the dashboard")
+    print("[4/5] exporting marts for the dashboard")
     export_marts()
+
+    if args.no_images:
+        print("[5/5] chart images skipped (--no-images)")
+    else:
+        print("[5/5] saving chart images")
+        make_charts.main()
     print("Done: every step and test passed.")
 
 
