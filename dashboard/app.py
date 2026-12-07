@@ -52,12 +52,12 @@ stat(c1, "33.3%", "Q4 2020, old NBS method: did no work, or worked under 20 hour
 stat(c2, "17.5%", "Q4 2020, same survey and people: did no work at all", charts.PLUM)
 stat(c3, "4.1%", "Q1 2023, new NBS method (used from Q4 2022): did no paid work, searched, available", charts.TEAL)
 
-st.plotly_chart(charts.headline_chart(), use_container_width=True, theme=None)
+st.plotly_chart(charts.headline_chart(), width="stretch", theme=None)
 
 st.subheader("How much of the drop is the definition?")
 left, right = st.columns([3, 2])
 with left:
-    st.plotly_chart(charts.bridge_chart(), use_container_width=True, theme=None)
+    st.plotly_chart(charts.bridge_chart(), width="stretch", theme=None)
 with right:
     st.markdown(
         """
@@ -109,14 +109,14 @@ with st.expander("Every comparison I make, and whether it crosses definitions"):
             "Crosses definitions?": comp.is_cross_method.map({True: "Yes", False: "No"}),
         }
     )[["Rate A", "Rate B", "Difference (pts)", "Crosses definitions?", "note"]]
-    st.dataframe(comp.rename(columns={"note": "Note"}), hide_index=True, use_container_width=True)
+    st.dataframe(comp.rename(columns={"note": "Note"}), hide_index=True, width="stretch")
 
 with st.expander("All definitions (including ILO series)"):
     st.dataframe(charts.load("mart_metric_definitions").drop(columns=["rate_rows"]), hide_index=True,
-                 use_container_width=True)
+                 width="stretch")
 
 with st.expander("Chart data"):
-    st.dataframe(charts.load("mart_headline_timeline"), hide_index=True, use_container_width=True)
+    st.dataframe(charts.load("mart_headline_timeline"), hide_index=True, width="stretch")
 
 st.subheader("Caveats")
 st.markdown(
