@@ -48,9 +48,9 @@ def stat(col, value: str, label: str, colour: str) -> None:
 
 
 c1, c2, c3 = st.columns(3)
-stat(c1, "33.3%", "Q4 2020, NBS before 2023: did no work, or worked under 20 hours", charts.PLUM)
+stat(c1, "33.3%", "Q4 2020, old NBS method: did no work, or worked under 20 hours", charts.PLUM)
 stat(c2, "17.5%", "Q4 2020, same survey and people: did no work at all", charts.PLUM)
-stat(c3, "4.1%", "Q1 2023, NBS from Q4 2022: did no work for pay or profit, searched, available", charts.TEAL)
+stat(c3, "4.1%", "Q1 2023, new NBS method (used from Q4 2022): did no paid work, searched, available", charts.TEAL)
 
 st.plotly_chart(charts.headline_chart(), use_container_width=True, theme=None)
 
@@ -80,8 +80,8 @@ st.subheader("What each number counts")
 defs = charts.load("mart_metric_definitions").set_index("method_code")
 side_by_side = pd.DataFrame(
     {
-        "NBS before 2023 (33.3%)": defs.loc["nbs_pre2023_under20h"],
-        "NBS from Q4 2022 (4.1%)": defs.loc["nbs_icls19"],
+        "Old NBS method (used until 2020), e.g. 33.3% in Q4 2020": defs.loc["nbs_pre2023_under20h"],
+        "New NBS method (used from Q4 2022), e.g. 4.1% in Q1 2023": defs.loc["nbs_icls19"],
     }
 ).loc[["working_age", "counts_as_employed", "counts_as_unemployed", "labour_force",
        "reference_period", "own_use_food_production", "sample_design", "source_citation"]]
