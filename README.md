@@ -7,6 +7,8 @@ the two figures answer different questions.
 I wanted to know two things: what exactly does each number count, and how much of the drop comes from
 the definition alone?
 
+**Live dashboard:** https://nigeria-unemployment-definitions.streamlit.app
+
 ![Headline chart: Nigeria's unemployment rate under each definition, 2018-2025](docs/headline_chart.png)
 
 ## The answer
@@ -67,6 +69,8 @@ The rule I hold the data to: **no rate is compared with another from a different
 and a written note.** Every comparison lives in `mart_rate_comparisons`, and a test enforces it.
 
 ## The dashboard
+
+Live at https://nigeria-unemployment-definitions.streamlit.app. To run it locally:
 
 ```
 .venv/Scripts/streamlit run dashboard/app.py
