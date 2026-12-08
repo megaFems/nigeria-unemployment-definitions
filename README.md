@@ -8,6 +8,7 @@ I wanted to know two things: what exactly does each number count, and how much o
 the definition alone?
 
 **Live dashboard:** https://nigeria-unemployment-definitions.streamlit.app
+**Write-up:** [Nigeria's unemployment rate fell from 33.3% to 4.1%. So where did the unemployed go?](https://www.linkedin.com/pulse/nigerias-unemployment-rate-fell-from-333-41-so-where-did-oluwafemi-xnyce/)
 
 ![Headline chart: Nigeria's unemployment rate under each definition, 2018-2025](docs/headline_chart.png)
 
