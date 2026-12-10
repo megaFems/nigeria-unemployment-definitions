@@ -175,3 +175,7 @@ run_pipeline.py                 one command for all of it
   CC BY 4.0.
 
 Built with Python, DuckDB, dbt, Plotly and Streamlit.
+
+---
+
+© 2026 Foluso Oluwafemi. The code and write-up are shared for viewing; please ask before reusing them. Data sources keep their own licences, credited above.
